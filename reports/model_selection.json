@@ -1,0 +1,45 @@
+{
+  "winner": {
+    "selection_metric": "average_precision",
+    "selected": "catboost",
+    "validation_scores": {
+      "xgboost": 0.621658,
+      "lightgbm": 0.624943,
+      "catboost": 0.677586,
+      "random_forest": 0.644347
+    },
+    "validation_top_k": {
+      "xgboost": 0.625,
+      "lightgbm": 0.708333,
+      "catboost": 0.708333,
+      "random_forest": 0.625
+    }
+  },
+  "podium": {
+    "selection_metric": "average_precision",
+    "selected": "xgboost",
+    "validation_scores": {
+      "xgboost": 0.797504,
+      "lightgbm": 0.782149,
+      "catboost": 0.795973,
+      "random_forest": 0.796476
+    },
+    "validation_top_k": {
+      "xgboost": 0.736111,
+      "lightgbm": 0.722222,
+      "catboost": 0.791667,
+      "random_forest": 0.777778
+    }
+  },
+  "ranking": {
+    "selection_metric": "race_rank_mae",
+    "selected": "catboost",
+    "validation_scores": {
+      "xgboost": 3.35,
+      "lightgbm": 3.395833,
+      "catboost": 3.308333,
+      "random_forest": 3.308333,
+      "xgboost_ranker": 3.325
+    }
+  }
+}

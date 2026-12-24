@@ -1,0 +1,26 @@
+{
+  "data": {
+    "train_rows": 6436,
+    "validation_rows": 480,
+    "test_rows": 506,
+    "test_races": 23
+  },
+  "winner": {
+    "average_precision": 0.632196,
+    "roc_auc": 0.976235,
+    "brier": 0.025412,
+    "race_top1_accuracy": 0.652174,
+    "grid_baseline_top1": 0.652174
+  },
+  "podium": {
+    "average_precision": 0.687871,
+    "roc_auc": 0.937088,
+    "brier": 0.068748,
+    "race_top3_precision": 0.594203,
+    "grid_baseline_top3": 0.594203
+  },
+  "ranking": {
+    "mae_positions": 3.320158,
+    "grid_baseline_mae": 3.529644
+  }
+}

@@ -1,0 +1,143 @@
+schema: '2.0'
+stages:
+  process:
+    cmd: python -m src.data.process
+    deps:
+    - path: data/raw/f1_dataset.csv
+      hash: md5
+      md5: a577292db88666f0347fa0df0859ff6c
+      size: 1749576
+    - path: requirements.txt
+      hash: md5
+      md5: a583f0f224feb9b2fb6ea55f2758c2b8
+      size: 219
+    - path: src/common.py
+      hash: md5
+      md5: 0093316aae6b90a91ed74ff367be2000
+      size: 2047
+    - path: src/data/process.py
+      hash: md5
+      md5: 3479ee260d0a4236d77a76193da819c9
+      size: 5267
+    params:
+      params.yaml:
+        process:
+          check_complete_results: true
+    outs:
+    - path: data/processed/cleaned.csv
+      hash: md5
+      md5: 00e02f2ca595ea15bf92abb31396771f
+      size: 1856225
+    - path: reports/data_quality.json
+      hash: md5
+      md5: d40af9aa3890f90215378c7edfecc4c2
+      size: 2003
+  build_features:
+    cmd: python -m src.features.build_features
+    deps:
+    - path: data/processed/cleaned.csv
+      hash: md5
+      md5: 00e02f2ca595ea15bf92abb31396771f
+      size: 1856225
+    - path: requirements.txt
+      hash: md5
+      md5: a583f0f224feb9b2fb6ea55f2758c2b8
+      size: 219
+    - path: src/common.py
+      hash: md5
+      md5: 0093316aae6b90a91ed74ff367be2000
+      size: 2047
+    - path: src/features/build_features.py
+      hash: md5
+      md5: 2cc7fe849a5d49153d35cbad3add3231
+      size: 1938
+    params:
+      params.yaml:
+        features:
+          use_session_gaps: true
+    outs:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: 6f3a0304563066fd0c7f2db2a0f260a3
+      size: 1943100
+  train:
+    cmd: python -m src.models.train
+    deps:
+    - path: data/processed/features.csv
+      hash: md5
+      md5: 6f3a0304563066fd0c7f2db2a0f260a3
+      size: 1943100
+    - path: requirements.txt
+      hash: md5
+      md5: a583f0f224feb9b2fb6ea55f2758c2b8
+      size: 219
+    - path: src/common.py
+      hash: md5
+      md5: 0093316aae6b90a91ed74ff367be2000
+      size: 2047
+    - path: src/models/train.py
+      hash: md5
+      md5: ae86fe7e996cece0f6afffac8b900aa5
+      size: 12595
+    params:
+      params.yaml:
+        features:
+          use_session_gaps: true
+        train:
+          train_end_year: 2024
+          validation_year: 2025
+          test_year: 2026
+          random_state: 42
+          n_jobs: 1
+          n_estimators: 250
+          learning_rate: 0.05
+          xgboost:
+            max_depth: 5
+            min_child_weight: 3
+            subsample: 0.85
+            colsample_bytree: 0.85
+            reg_lambda: 3.0
+          lightgbm:
+            max_depth: 5
+            num_leaves: 20
+            min_child_samples: 25
+            reg_lambda: 2.0
+          catboost:
+            depth: 6
+            l2_leaf_reg: 5.0
+          random_forest:
+            max_depth: 10
+            min_samples_leaf: 3
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 4ff99fe5e3d3fbc72fb1b06b5e3a345b
+      size: 380601
+    - path: models/preprocessor.pkl
+      hash: md5
+      md5: 075248ca820ff80161b00a75450f8518
+      size: 3959
+    - path: reports/metrics.json
+      hash: md5
+      md5: 5f1e98f59ae58f145f51bba4c6d0f359
+      size: 547
+    - path: reports/model_selection.json
+      hash: md5
+      md5: 1ee7dc5dde075967504e5d1ef9134048
+      size: 1036
+    - path: reports/podium_pr.csv
+      hash: md5
+      md5: b382321ea3a3736dfb2c0baaebe97a89
+      size: 14123
+    - path: reports/predictions.csv
+      hash: md5
+      md5: b85b232ccc66d52c33d1b6bb3b5d27d1
+      size: 73998
+    - path: reports/ranking.csv
+      hash: md5
+      md5: fda53713c815933eb54668bfac2ed83d
+      size: 879
+    - path: reports/winner_pr.csv
+      hash: md5
+      md5: 9eee6ecbc8dcf9fb26a2ae662eb5de0d
+      size: 12739
