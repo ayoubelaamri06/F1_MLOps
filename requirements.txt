@@ -1,0 +1,12 @@
+# Python 3.12.x (64-bit)
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.6.1
+joblib==1.4.2
+PyYAML==6.0.2
+dvc==3.63.0
+pathspec==0.12.1  # Compatibilité DVC 3.63.0
+xgboost==2.1.4
+lightgbm==4.6.0
+catboost==1.2.8

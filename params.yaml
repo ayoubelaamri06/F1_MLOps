@@ -1,0 +1,32 @@
+# Modifier un paramètre puis exécuter dvc repro.
+process:
+  check_complete_results: true
+
+features:
+  use_session_gaps: true
+
+train:
+  train_end_year: 2024
+  validation_year: 2025
+  test_year: 2026
+  random_state: 42
+  n_jobs: 1
+  n_estimators: 250
+  learning_rate: 0.05
+  xgboost:
+    max_depth: 5
+    min_child_weight: 3
+    subsample: 0.85
+    colsample_bytree: 0.85
+    reg_lambda: 3.0
+  lightgbm:
+    max_depth: 5
+    num_leaves: 20
+    min_child_samples: 25
+    reg_lambda: 2.0
+  catboost:
+    depth: 6
+    l2_leaf_reg: 5.0
+  random_forest:
+    max_depth: 10
+    min_samples_leaf: 3

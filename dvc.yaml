@@ -1,0 +1,67 @@
+stages:
+  process:
+    cmd: python -m src.data.process
+    deps:
+      - data/raw/f1_dataset.csv
+      - src/data/process.py
+      - src/common.py
+      - requirements.txt
+    params:
+      - process
+    outs:
+      - data/processed/cleaned.csv
+      - reports/data_quality.json:
+          cache: false
+
+  build_features:
+    cmd: python -m src.features.build_features
+    deps:
+      - data/processed/cleaned.csv
+      - src/features/build_features.py
+      - src/common.py
+      - requirements.txt
+    params:
+      - features
+    outs:
+      - data/processed/features.csv
+
+  train:
+    cmd: python -m src.models.train
+    deps:
+      - data/processed/features.csv
+      - src/models/train.py
+      - src/common.py
+      - requirements.txt
+    params:
+      - train
+      - features
+    outs:
+      - models/preprocessor.pkl
+      - models/model.pkl
+      - reports/predictions.csv
+      - reports/model_selection.json:
+          cache: false
+      - reports/winner_pr.csv:
+          cache: false
+      - reports/podium_pr.csv:
+          cache: false
+      - reports/ranking.csv:
+          cache: false
+    metrics:
+      - reports/metrics.json:
+          cache: false
+
+plots:
+  - reports/winner_pr.csv:
+      x: recall
+      y: precision
+      title: "Victoire : précision-rappel (test)"
+  - reports/podium_pr.csv:
+      x: recall
+      y: precision
+      title: "Podium : précision-rappel (test)"
+  - ranking:
+      x: round
+      y:
+        reports/ranking.csv: [model_mae, grid_mae]
+      title: "Erreur de classement par Grand Prix (test)"

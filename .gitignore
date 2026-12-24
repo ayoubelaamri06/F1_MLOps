@@ -1,0 +1,17 @@
+# Python / installations locales
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.env
+.env.*
+# DVC génère aussi ses propres règles dans .dvc et les dossiers de sortie.
+dvc_plots/
+# Fichiers locaux de prédiction
+predictions_local.csv
+# Secrets / configurations propres à un membre
+.dvc/config.local
+catboost_info/

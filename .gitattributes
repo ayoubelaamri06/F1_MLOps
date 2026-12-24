@@ -1,0 +1,2 @@
+# Conserver les octets et les fins de ligne des scripts entre Windows et Linux.
+* text=auto eol=lf
